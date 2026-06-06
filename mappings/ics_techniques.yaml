@@ -1,0 +1,187 @@
+techniques:
+  T0830:
+    name: "Adversary-in-the-Middle"
+    tactic: "Collection"
+    description: "Adversaries may attempt to position themselves between two or more networked devices using a man-in-the-middle attack."
+    platforms: ["Field Controller/RTU/PLC/IED"]
+    patterns:
+      - 'arpspoof'
+      - 'ettercap'
+      - 'mitm'
+      - 'tcpdump'
+      - 'wireshark'
+      - 'modbus.*sniff'
+    keywords:
+      - 'arpspoof'
+      - 'ettercap'
+      - 'mitm'
+      - 'sniff'
+    context_boosts:
+      ics_network: 0.4
+
+  T0859:
+    name: "Valid Accounts"
+    tactic: "Initial Access"
+    description: "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'ssh\s+\w+@'
+      - 'telnet\s+'
+      - 'login'
+      - 'authenticate'
+    keywords:
+      - 'ssh'
+      - 'telnet'
+      - 'login'
+      - 'authenticate'
+    context_boosts:
+      ics_workstation: 0.3
+
+  T0885:
+    name: "Commonly Used Port"
+    tactic: "Command and Control"
+    description: "Adversaries may communicate over a commonly used port to bypass firewalls or network detection systems."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'nc\s+-zv.*502'
+      - 'nc\s+-zv.*44818'
+      - 'nmap.*-p\s+102'
+      - 'nmap.*-p\s+20000'
+      - 'modbus'
+      - 'ethernet/ip'
+      - 'dnp3'
+    keywords:
+      - 'modbus'
+      - 'ethernet/ip'
+      - 'dnp3'
+      - 'port 502'
+    context_boosts:
+      ics_network: 0.4
+
+  T0886:
+    name: "Connection Proxy"
+    tactic: "Command and Control"
+    description: "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'ssh\s+-D'
+      - 'proxychains'
+      - 'proxy'
+      - 'socks'
+      - 'tunnel'
+    keywords:
+      - 'proxy'
+      - 'tunnel'
+      - 'socks'
+      - 'proxychains'
+    context_boosts:
+      ics_network: 0.3
+
+  T0888:
+    name: "Remote Services"
+    tactic: "Lateral Movement"
+    description: "Adversaries may use Valid Accounts to log into a service specifically designed to accept remote connections."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'rdp'
+      - 'remote desktop'
+      - 'vnc'
+      - 'teamviewer'
+    keywords:
+      - 'rdp'
+      - 'remote'
+      - 'vnc'
+    context_boosts:
+      ics_workstation: 0.3
+
+  T0817:
+    name: "Drive-by Compromise"
+    tactic: "Initial Access"
+    description: "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing."
+    platforms: ["Human-Machine Interface"]
+    patterns:
+      - 'browser'
+      - 'javascript'
+      - 'iframe'
+      - 'redirect'
+    keywords:
+      - 'browser'
+      - 'javascript'
+      - 'redirect'
+    context_boosts:
+      hmi: 0.3
+
+  T0814:
+    name: "Denial of Service"
+    tactic: "Impact"
+    description: "Adversaries may perform Denial of Service (DoS) attacks to disrupt availability of ICS systems."
+    platforms: ["Field Controller/RTU/PLC/IED"]
+    patterns:
+      - 'flood'
+      - 'dos'
+      - 'syn flood'
+      - 'udp flood'
+      - 'ping -f'
+      - 'hping3'
+    keywords:
+      - 'flood'
+      - 'dos'
+      - 'hping'
+    context_boosts:
+      ics_network: 0.4
+
+  T0836:
+    name: "Modify Parameter"
+    tactic: "Inhibit Response Function"
+    description: "Adversaries may modify parameters used to control the state of a process or device."
+    platforms: ["Field Controller/RTU/PLC/IED"]
+    patterns:
+      - 'modbus.*write'
+      - 'dnp3.*write'
+      - 'setpoint'
+      - 'parameter'
+      - 'register'
+    keywords:
+      - 'modbus'
+      - 'write'
+      - 'setpoint'
+      - 'parameter'
+    context_boosts:
+      ics_controller: 0.5
+
+  T0843:
+    name: "Program Download"
+    tactic: "Inhibit Response Function"
+    description: "Adversaries may perform a program download to load malicious code onto controllers."
+    platforms: ["Field Controller/RTU/PLC/IED", "Engineering Workstation"]
+    patterns:
+      - 'plc.*download'
+      - 'firmware.*update'
+      - 'program.*download'
+      - 'ladder.*logic'
+    keywords:
+      - 'plc'
+      - 'download'
+      - 'firmware'
+      - 'ladder'
+    context_boosts:
+      ics_controller: 0.5
+      engineering_station: 0.4
+
+  T0857:
+    name: "Rootkit"
+    tactic: "Defense Evasion"
+    description: "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, or drivers."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'rootkit'
+      - 'hide'
+      - 'kernel module'
+      - 'insmod'
+      - 'rmmod'
+    keywords:
+      - 'rootkit'
+      - 'kernel'
+      - 'module'
+    context_boosts:
+      system_dir: 0.4

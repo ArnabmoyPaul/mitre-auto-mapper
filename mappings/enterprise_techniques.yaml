@@ -1,0 +1,311 @@
+techniques:
+  T1105:
+    name: "Ingress Tool Transfer"
+    tactic: "Command and Control"
+    description: "Adversaries may transfer tools or other files from an external system into a compromised environment."
+    platforms: ["Linux", "Windows", "macOS", "Network"]
+    patterns:
+      - 'wget\s+http'
+      - 'curl\s+-o\s+'
+      - 'curl\s+-O'
+      - 'curl\s+http'
+      - 'scp\s+'
+      - 'sftp\s+'
+      - 'ftp\s+'
+      - 'python.*urllib.*urlretrieve'
+      - 'python.*requests\.get'
+      - 'bitsadmin.*transfer'
+      - 'certutil.*-urlcache'
+      - 'powershell.*invoke-webrequest'
+      - 'powershell.*iwr'
+    keywords:
+      - 'wget'
+      - 'curl'
+      - 'scp'
+      - 'sftp'
+      - 'ftp'
+      - 'download'
+      - 'transfer'
+    context_boosts:
+      executable_download: 0.2
+      system_dir: -0.1
+      web_dir: 0.1
+
+  T1053.003:
+    name: "Scheduled Task/Job: Cron"
+    tactic: "Persistence"
+    description: "Adversaries may abuse the cron utility to perform task scheduling for initial or recurring execution of malicious code."
+    platforms: ["Linux", "macOS"]
+    patterns:
+      - 'crontab'
+      - 'cron\.d'
+      - 'cron\.daily'
+      - 'cron\.hourly'
+      - 'at\s+'
+      - 'echo.*cron'
+      - '>\s*/etc/cron'
+    keywords:
+      - 'crontab'
+      - 'cron'
+      - 'at'
+      - 'schedule'
+    context_boosts:
+      cron_dir: 0.4
+      system_dir: 0.3
+      root_user: 0.2
+
+  T1543.002:
+    name: "Create or Modify System Process: Systemd Service"
+    tactic: "Persistence"
+    description: "Adversaries may create or modify systemd services to repeatedly execute malicious payloads as part of persistence."
+    platforms: ["Linux"]
+    patterns:
+      - 'systemd'
+      - 'systemctl\s+enable'
+      - 'systemctl\s+start'
+      - '\.service'
+      - 'init\.d'
+      - 'service\s+'
+      - 'update-rc\.d'
+    keywords:
+      - 'systemd'
+      - 'systemctl'
+      - 'service'
+      - 'init'
+    context_boosts:
+      init_dir: 0.4
+      system_dir: 0.3
+      root_user: 0.3
+
+  T1547.001:
+    name: "Boot or Logon Autostart Execution: Registry Run Keys"
+    tactic: "Persistence"
+    description: "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key."
+    platforms: ["Windows"]
+    patterns:
+      - 'reg\s+add.*Run'
+      - 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'
+      - 'HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'
+      - 'startup'
+    keywords:
+      - 'registry'
+      - 'run key'
+      - 'startup'
+    context_boosts:
+      system_dir: 0.2
+
+  T1071.001:
+    name: "Application Layer Protocol: Web Protocols"
+    tactic: "Command and Control"
+    description: "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering."
+    platforms: ["Linux", "Windows", "macOS"]
+    patterns:
+      - 'curl\s+-X\s+POST'
+      - 'curl\s+.*-d\s+'
+      - 'wget\s+.*--post-data'
+      - 'python.*requests\.post'
+      - 'python.*requests\.put'
+      - 'ncat.*http'
+      - 'python.*http\.client'
+    keywords:
+      - 'POST'
+      - 'PUT'
+      - 'HTTP'
+      - 'web'
+    context_boosts:
+      web_dir: 0.1
+
+  T1222:
+    name: "File and Directory Permissions Modification"
+    tactic: "Defense Evasion"
+    description: "Adversaries may modify file or directory permissions/attributes to evade access controls and conceal activities."
+    platforms: ["Linux", "Windows", "macOS"]
+    patterns:
+      - 'chmod\s+'
+      - 'chown\s+'
+      - 'attrib\s+'
+      - 'icacls\s+'
+      - 'setfacl\s+'
+      - 'chmod\s+\+x'
+      - 'chmod\s+777'
+    keywords:
+      - 'chmod'
+      - 'chown'
+      - 'permissions'
+      - 'attrib'
+    context_boosts:
+      system_dir: 0.2
+      web_dir: 0.2
+      root_user: 0.1
+
+  T1564.001:
+    name: "Hide Artifacts: Hidden Files and Directories"
+    tactic: "Defense Evasion"
+    description: "Adversaries may set files and folders to be hidden to evade detection mechanisms."
+    platforms: ["Linux", "Windows", "macOS"]
+    patterns:
+      - '\.\w+\s+'
+      - 'mkdir\s+\.'
+      - 'mv\s+.*\s+\.'
+      - 'attrib\s+\+h'
+    keywords:
+      - 'hidden'
+      - '.'
+      - 'attrib'
+    context_boosts:
+      system_dir: 0.3
+
+  T1059.004:
+    name: "Command and Scripting Interpreter: Unix Shell"
+    tactic: "Execution"
+    description: "Adversaries may abuse Unix shell commands and scripts for execution."
+    platforms: ["Linux", "macOS"]
+    patterns:
+      - 'bash\s+'
+      - 'sh\s+'
+      - 'zsh\s+'
+      - '#!/bin/bash'
+      - '#!/bin/sh'
+      - 'exec\s+'
+    keywords:
+      - 'bash'
+      - 'sh'
+      - 'shell'
+      - 'script'
+    context_boosts:
+      system_dir: 0.1
+
+  T1068:
+    name: "Exploitation for Privilege Escalation"
+    tactic: "Privilege Escalation"
+    description: "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges."
+    platforms: ["Linux", "Windows", "macOS"]
+    patterns:
+      - 'sudo\s+'
+      - 'su\s+'
+      - 'pkexec'
+      - 'sudoedit'
+      - 'CVE-'
+      - 'exploit'
+      - 'privilege'
+    keywords:
+      - 'sudo'
+      - 'su'
+      - 'exploit'
+      - 'privilege'
+    context_boosts:
+      root_user: 0.3
+      system_dir: 0.2
+
+  T1574.010:
+    name: "Hijack Execution Flow: Services File Permissions Weakness"
+    tactic: "Persistence"
+    description: "Adversaries may execute their own malicious payloads by hijacking the executable search order."
+    platforms: ["Windows"]
+    patterns:
+      - 'sc\s+'
+      - 'services\.exe'
+      - '\.exe'
+      - 'binpath'
+    keywords:
+      - 'service'
+      - 'sc'
+      - 'binpath'
+    context_boosts:
+      system_dir: 0.3
+
+  # ICS/IoT Specific Techniques
+  T0830:
+    name: "Adversary-in-the-Middle"
+    tactic: "Collection"
+    description: "Adversaries may attempt to position themselves between two or more networked devices using a man-in-the-middle attack."
+    platforms: ["Field Controller/RTU/PLC/IED"]
+    patterns:
+      - 'arpspoof'
+      - 'ettercap'
+      - 'mitm'
+      - 'tcpdump'
+      - 'wireshark'
+      - 'modbus.*sniff'
+    keywords:
+      - 'arpspoof'
+      - 'ettercap'
+      - 'mitm'
+      - 'sniff'
+    context_boosts:
+      ics_network: 0.4
+
+  T0859:
+    name: "Valid Accounts"
+    tactic: "Initial Access"
+    description: "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'ssh\s+\w+@'
+      - 'telnet\s+'
+      - 'login'
+      - 'authenticate'
+    keywords:
+      - 'ssh'
+      - 'telnet'
+      - 'login'
+      - 'authenticate'
+    context_boosts:
+      ics_workstation: 0.3
+
+  T0885:
+    name: "Commonly Used Port"
+    tactic: "Command and Control"
+    description: "Adversaries may communicate over a commonly used port to bypass firewalls or network detection systems."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'nc\s+-zv.*502'
+      - 'nc\s+-zv.*44818'
+      - 'nmap.*-p\s+102'
+      - 'nmap.*-p\s+20000'
+      - 'modbus'
+      - 'ethernet/ip'
+      - 'dnp3'
+    keywords:
+      - 'modbus'
+      - 'ethernet/ip'
+      - 'dnp3'
+      - 'port 502'
+    context_boosts:
+      ics_network: 0.4
+
+  T0886:
+    name: "Connection Proxy"
+    tactic: "Command and Control"
+    description: "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'ssh\s+-D'
+      - 'proxychains'
+      - 'proxy'
+      - 'socks'
+      - 'tunnel'
+    keywords:
+      - 'proxy'
+      - 'tunnel'
+      - 'socks'
+      - 'proxychains'
+    context_boosts:
+      ics_network: 0.3
+
+  T0888:
+    name: "Remote Services"
+    tactic: "Lateral Movement"
+    description: "Adversaries may use Valid Accounts to log into a service specifically designed to accept remote connections."
+    platforms: ["Field Controller/RTU/PLC/IED", "Windows"]
+    patterns:
+      - 'rdp'
+      - 'remote desktop'
+      - 'vnc'
+      - 'teamviewer'
+    keywords:
+      - 'rdp'
+      - 'remote'
+      - 'vnc'
+    context_boosts:
+      ics_workstation: 0.3
