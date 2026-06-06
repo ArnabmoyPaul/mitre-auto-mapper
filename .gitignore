@@ -49,6 +49,9 @@ reports/
 validation_output/
 data/feedback_db.json
 
+# Documentation
+docs/cursor_prompt.md
+
 # Models
 *.joblib
 *.pkl
